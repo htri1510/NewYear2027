@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>New Year 2027 — Golden Particle Experience</title>
+  <meta name="description" content="Chúc mừng năm mới 2027 — Trải nghiệm trình diễn nghệ thuật hạt ánh sáng 3D điện ảnh." />
+
+  <!-- Optional Google Fonts for luxury Vietnamese typography (with full native system fallbacks for offline use) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fullscreen 3D WebGL Particle Canvas -->
+  <canvas id="sceneCanvas" aria-label="New Year 2027 Golden Particle Show"></canvas>
+
+  <!-- Controlled cinematic flash overlay for grand fireworks climax -->
+  <div id="flashOverlay" aria-hidden="true"></div>
+
+  <!-- Background tint overlay: smoothly transitions from crimson-gold intro to pure deep black -->
+  <div id="introBackdrop" aria-hidden="true"></div>
+
+  <!-- Compact Audio Control Pill: Master Mute + Separate Music & Fireworks SFX Volume -->
+  <div id="audioControl" class="audio-control" role="group" aria-label="Điều khiển âm thanh">
+    <button id="muteBtn" class="audio-btn" type="button" title="Bật / Tắt toàn bộ âm thanh" aria-label="Bật hoặc tắt âm thanh">
+      <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+    <div class="audio-sliders">
+      <label class="slider-row" title="Âm lượng nhạc nền">
+        <span>Nhạc</span>
+        <input id="volumeSlider" class="volume-slider" type="range" min="0" max="1" step="0.01" value="0.65" aria-label="Âm lượng nhạc nền" />
+      </label>
+      <label class="slider-row" title="Âm lượng pháo hoa">
+        <span>Pháo</span>
+        <input id="sfxSlider" class="volume-slider" type="range" min="0" max="1" step="0.01" value="0.62" aria-label="Âm lượng pháo hoa" />
+      </label>
+    </div>
+  </div>
+
+  <!-- Minimal top-left subtle year badge during active show -->
+  <div id="stageCaption" class="stage-caption" aria-hidden="true">2027</div>
+
+  <!-- INTRO SCREEN: LUXURY RED ENVELOPE (PHONG BAO LÌ XÌ) -->
+  <section id="envelopeOverlay" class="envelope-overlay" aria-label="Phong bao lì xì năm mới 2027">
+    <div class="envelope-stage">
+      <div class="envelope-aura" aria-hidden="true"></div>
+      <div class="envelope-sparkles" aria-hidden="true">
+        <span class="spark s1"></span>
+        <span class="spark s2"></span>
+        <span class="spark s3"></span>
+        <span class="spark s4"></span>
+        <span class="spark s5"></span>
+        <span class="spark s6"></span>
+      </div>
+
+      <div id="envelopeCard" class="envelope-card">
+        <!-- Back pocket -->
+        <div class="env-back"></div>
+
+        <!-- Golden light beam radiating from inside when opening -->
+        <div class="env-inner-glow"></div>
+
+        <!-- Inner gold invitation card peeking out when opened -->
+        <div class="env-letter">
+          <span class="env-letter-year">2027</span>
+          <span class="env-letter-sub">XUÂN ĐẠI CÁT</span>
+        </div>
+
+        <!-- Front ornate crimson silk body -->
+        <div class="env-front">
+          <div class="env-border-frame"></div>
+
+          <!-- Ornate gold SVG corner motifs -->
+          <svg class="env-corner tl" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M4,56 L4,18 Q4,4 18,4 L56,4" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+            <path d="M12,44 L12,20 Q12,12 20,12 L44,12" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.7" />
+            <circle cx="18" cy="18" r="2.6" fill="#f9e08b" />
+          </svg>
+          <svg class="env-corner tr" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M4,56 L4,18 Q4,4 18,4 L56,4" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+            <path d="M12,44 L12,20 Q12,12 20,12 L44,12" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.7" />
+            <circle cx="18" cy="18" r="2.6" fill="#f9e08b" />
+          </svg>
+          <svg class="env-corner bl" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M4,56 L4,18 Q4,4 18,4 L56,4" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+            <path d="M12,44 L12,20 Q12,12 20,12 L44,12" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.7" />
+            <circle cx="18" cy="18" r="2.6" fill="#f9e08b" />
+          </svg>
+          <svg class="env-corner br" viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M4,56 L4,18 Q4,4 18,4 L56,4" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+            <path d="M12,44 L12,20 Q12,12 20,12 L44,12" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.7" />
+            <circle cx="18" cy="18" r="2.6" fill="#f9e08b" />
+          </svg>
+
+          <!-- Center decorative gold blossom & seal text -->
+          <div class="env-emblem">
+            <svg viewBox="0 0 120 120" class="env-blossom-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#b87e1b" />
+                  <stop offset="35%" stop-color="#f7da78" />
+                  <stop offset="65%" stop-color="#fff0b3" />
+                  <stop offset="100%" stop-color="#c98e23" />
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.85" />
+              <circle cx="60" cy="60" r="46" fill="none" stroke="url(#goldGrad)" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.7" />
+              <!-- Subtle 5-petal golden mai motif -->
+              <g transform="translate(60,60)" opacity="0.26">
+                <ellipse cx="0" cy="-22" rx="10" ry="15" fill="url(#goldGrad)" />
+                <ellipse cx="0" cy="-22" rx="10" ry="15" fill="url(#goldGrad)" transform="rotate(72)" />
+                <ellipse cx="0" cy="-22" rx="10" ry="15" fill="url(#goldGrad)" transform="rotate(144)" />
+                <ellipse cx="0" cy="-22" rx="10" ry="15" fill="url(#goldGrad)" transform="rotate(216)" />
+                <ellipse cx="0" cy="-22" rx="10" ry="15" fill="url(#goldGrad)" transform="rotate(288)" />
+              </g>
+            </svg>
+            <div class="env-emblem-text">
+              <span class="env-year">2027</span>
+              <span class="env-motto">TẾT AN KHANG</span>
+            </div>
+          </div>
+
+          <div class="env-bottom-line">CHÚC MỪNG NĂM MỚI</div>
+          <div class="env-shimmer" aria-hidden="true"></div>
+        </div>
+
+        <!-- Top hinged 3D flap -->
+        <div class="env-flap">
+          <div class="env-flap-inner"></div>
+          <div class="env-seal">
+            <span>LỘC</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="openEnvelopeBtn" class="open-btn" type="button">
+        <span class="btn-sheen" aria-hidden="true"></span>
+        <span class="btn-label">MỞ LÌ XÌ</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ENDING SCENE: EMOTIONAL MESSAGES & REPLAY BUTTON -->
+  <section id="endingOverlay" class="ending-overlay" aria-live="polite">
+    <div class="ending-content">
+      <p id="endMsg1" class="end-msg">
+        Thời gian vẫn luôn trôi và tôi tin rằng bạn cũng vẫn luôn nỗ lực, cố gắng
+      </p>
+      <p id="endMsg2" class="end-msg">
+        Tin tôi đi, bạn rất giỏi và tuyệt vời, một ngày nào đó bạn sẽ hoàn thành được tất cả những ước mong cùng những hoài bão của riêng bản thân bạn
+      </p>
+      <p id="endMsg3" class="end-msg">
+        Hãy luôn mỉm cười để cuộc sống được tô điểm màu hồng từ đôi môi của bạn
+      </p>
+
+      <div class="ending-divider" id="endDivider" aria-hidden="true"></div>
+
+      <button id="replayBtn" class="replay-btn" type="button">
+        <span class="btn-sheen" aria-hidden="true"></span>
+        <span class="btn-label">XEM LẠI BAO LÌ XÌ</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Graceful fallback if WebGL is unavailable -->
+  <div id="webglFallback" class="webgl-fallback hidden">
+    <h2>Chúc Mừng Năm Mới 2027</h2>
+    <p>Trình duyệt của bạn hiện không hỗ trợ WebGL để hiển thị trình diễn hạt ánh sáng 3D.</p>
+    <p>Vui lòng mở bằng phiên bản Chrome, Edge, Safari hoặc Firefox mới hơn.</p>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
